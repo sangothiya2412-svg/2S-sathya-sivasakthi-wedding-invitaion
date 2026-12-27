@@ -1271,3 +1271,104 @@ main {
   font-size: 12px;
   cursor: pointer;
 }
+/* Bigger floating flower button */
+.rope-handle {
+  width: 78px !important;
+  height: 78px !important;
+  font-size: 38px !important;
+  z-index: 20;
+  position: relative;
+  border: 3px solid #e5bd69 !important;
+  box-shadow: 0 0 15px rgba(255, 207, 105, 0.8),
+              0 0 28px rgba(255, 207, 105, 0.4) !important;
+  animation: flowerFloat 2s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(9px) scale(1.08);
+  }
+}
+
+
+  /* Centered floating drag instruction */
+.drag-hint {
+  display: block;
+  width: fit-content;
+  max-width: 90%;
+  margin: 15px auto !important;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 12px 20px !important;
+  color: #ffe5a6 !important;
+  font-weight: bold;
+  text-shadow: 0 0 8px #e8b957,
+               0 0 15px rgba(255, 220, 150, 0.8);
+  background: rgba(91, 24, 34, 0.65);
+  border: 1px solid #c99b4a;
+  border-radius: 25px;
+  animation: hintFloat 2s ease-in-out infinite;
+}
+
+@keyframes hintFloat {
+  0%, 100% {
+    transform: translate(-50%, 0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -7px);
+    opacity: 1;
+  }
+}
+
+/* Laptop scrolling fix - keep mobile design unchanged */
+@media (min-width: 768px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-y: auto !important;
+  }
+
+  .page,
+  .page.active {
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+  }
+}
+
+ .drag-hint {
+  display: block !important;
+  width: fit-content;
+  max-width: 90%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: auto !important;
+  right: auto !important;
+  position: relative;
+  transform: none;
+  text-align: center;
+  padding: 12px 20px;
+  color: #ffe5a6 !important;
+  font-weight: bold;
+  text-shadow: 0 0 8px #e8b957;
+  background: rgba(91, 24, 34, 0.65);
+  border: 1px solid #c99b4a;
+  border-radius: 25px;
+  animation: hintFloat 2s ease-in-out infinite;
+}
+
+@keyframes hintFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
